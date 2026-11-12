@@ -496,15 +496,34 @@ button {
   perspective: 1200px;
   pointer-events: none;
 }
-.hero-mark {
+.hero-mark-spin {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
 }
-.hero-mark svg {
+.hero-mark {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-8deg) rotateY(14deg);
+}
+.hero-mark-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.hero-mark-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  backface-visibility: hidden;
+}
+.hero-mark-face {
+  transform: translateZ(8px);
 }
 .hero-copy {
   position: relative;
