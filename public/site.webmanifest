@@ -1,7 +1,9 @@
 {
   "name": "DepoX Studio",
   "short_name": "DepoX",
-  "description": "Branding, web design and creative content.",
+  "description": "Kerala-based branding and web design studio creating memorable identities and high-performance websites.",
+  "id": "/",
+  "scope": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#282625",

@@ -9,7 +9,6 @@ const LINKS = [
   { to: '/#work', label: 'Work' },
   { to: '/#services', label: 'Services' },
   { to: '/#process', label: 'Process' },
-  { to: '/#studio', label: 'Studio' },
   { to: '/#contact', label: 'Contact' },
 ]
 

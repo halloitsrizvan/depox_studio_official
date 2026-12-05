@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://depoxstudio.com/sitemap.xml
+Sitemap: https://depox.in/sitemap.xml

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { gsap, useGSAP, SplitText, revealLines, EASE, prefersReducedMotion } from '../lib/motion'
 import { useSite } from '../lib/site'
-import { usePageMeta } from '../lib/seo'
+import { SITE_URL, usePageMeta } from '../lib/seo'
 import { PROJECTS, waLink } from '../data'
 import { Arrow, ArrowUpRight } from '../components/Brand'
 import { Magnetic } from '../components/Magnetic'
@@ -21,7 +21,11 @@ export default function CaseStudy() {
     title: p ? `${p.title}: ${p.subtitle} | DepoX Studio` : 'Page not found | DepoX Studio',
     description: p?.description,
     path: p ? `/work/${p.slug}` : '/404',
+    image: p?.image,
+    imageAlt: p ? `${p.title} website project by DepoX Studio` : undefined,
+    type: p ? 'article' : 'website',
     noindex: !p,
+    jsonLd: p ? { '@context': 'https://schema.org', '@type': 'CreativeWork', '@id': `${SITE_URL}/work/${p.slug}#project`, name: `${p.title}: ${p.subtitle}`, description: p.description, url: `${SITE_URL}/work/${p.slug}`, image: `${SITE_URL}${p.image}`, genre: p.sector, inLanguage: 'en-IN', creator: { '@id': `${SITE_URL}/#organization`, name: 'DepoX Studio' }, mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/work/${p.slug}` } } : undefined,
   })
 
   useGSAP(
