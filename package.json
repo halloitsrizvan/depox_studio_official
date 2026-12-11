@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/validate-seo.mjs",
+    "preview": "vite preview",
+    "seo:check": "node scripts/validate-seo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "5.2.5",

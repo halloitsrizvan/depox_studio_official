@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, revealLines, prefersReducedMotion } from '../lib/motion'
 import { SERVICES } from '../data'
+import { TLink } from '../components/TLink'
 
 export function Services() {
   const root = useRef<HTMLElement>(null)
@@ -38,7 +39,7 @@ export function Services() {
           <li className="service" key={s.title}>
             <div className="service-row">
               <span className="service-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
+              <h3><TLink to={`/services/${s.slug}`}>{s.title}</TLink></h3>
               <p>{s.text}</p>
             </div>
           </li>

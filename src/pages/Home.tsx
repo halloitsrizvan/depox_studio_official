@@ -7,6 +7,7 @@ import { Services } from '../sections/Services'
 import { Process } from '../sections/Process'
 import { Testimonials } from '../sections/Testimonials'
 import { Contact } from '../sections/Contact'
+import { Studio } from '../sections/Studio'
 
 export default function Home() {
   usePageMeta({
@@ -30,6 +31,7 @@ export default function Home() {
       <Work />
       <Services />
       <Process />
+      <Studio />
       <Testimonials />
       <Contact />
     </main>

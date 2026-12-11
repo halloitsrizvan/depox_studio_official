@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/motion'
 import { useSite } from '../lib/site'
-import { CONTACT, PROJECTS, waLink } from '../data'
+import { CONTACT, PROJECTS, SERVICES, waLink } from '../data'
 import { Wordmark } from '../components/Brand'
 import { TLink } from '../components/TLink'
 
@@ -45,6 +45,12 @@ export function Footer() {
           <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
+        </div>
+        <div className="footer-col">
+          <h4>Services</h4>
+          {SERVICES.map((service) => (
+            <TLink key={service.slug} to={`/services/${service.slug}`}>{service.title}</TLink>
+          ))}
         </div>
       </div>
       <div style={{ overflow: 'clip' }}>
