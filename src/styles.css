@@ -1564,6 +1564,14 @@ fieldset.field {
 .not-found h1 {
   font-size: clamp(80px, 16vw, 240px);
 }
+.seo-page { padding-top: clamp(150px, 18vw, 240px); min-height: 80svh; }
+.seo-lead { max-width: 720px; color: var(--grey-3); font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.45; }
+.seo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 7vw, 100px) 40px; margin-top: 80px; }
+.seo-grid article { border-top: 1px solid var(--line); padding-top: 24px; }
+.seo-grid h2 { font-size: clamp(2.5rem, 5vw, 5rem); margin: 0 0 18px; }
+.seo-grid p { color: var(--grey-3); max-width: 48ch; }
+.seo-grid img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; margin-bottom: 24px; }
+@media (max-width: 700px) { .seo-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1574,7 +1582,7 @@ fieldset.field {
     animation-duration: 1ms !important;
   }
 }
-.service-hero { min-height: 90svh; padding: clamp(8rem, 14vw, 13rem) var(--pad) clamp(5rem, 9vw, 9rem); display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; }
+.service-hero { min-height: 90svh; padding: clamp(8rem, 14vw, 13rem) var(--gutter) clamp(5rem, 9vw, 9rem); display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; }
 .service-hero h1 { max-width: 1100px; margin: 0; }
 .service-hero > p { max-width: 720px; margin: 0 0 1rem; color: var(--grey-3); font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.45; }
 .service-hero .btn { align-self: flex-start; }

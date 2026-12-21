@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import CaseStudy from './pages/CaseStudy'
 import NotFound from './pages/NotFound'
 import ServicePage from './pages/ServicePage'
+import LandingPage from './pages/LandingPage'
 
 function Curtain() {
   const { curtain } = useSite()
@@ -31,6 +32,10 @@ export default function App() {
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<LandingPage kind="about" />} />
+        <Route path="/services" element={<LandingPage kind="services" />} />
+        <Route path="/work" element={<LandingPage kind="work" />} />
+        <Route path="/contact" element={<LandingPage kind="contact" />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="*" element={<NotFound />} />

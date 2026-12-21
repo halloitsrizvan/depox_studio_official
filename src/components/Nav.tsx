@@ -6,10 +6,10 @@ import { Wordmark, Arrow } from './Brand'
 import { TLink } from './TLink'
 
 const LINKS = [
-  { to: '/#work', label: 'Work' },
-  { to: '/#services', label: 'Services' },
-  { to: '/#process', label: 'Process' },
-  { to: '/#contact', label: 'Contact' },
+  { to: '/work', label: 'Work' },
+  { to: '/services', label: 'Services' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export function Nav() {

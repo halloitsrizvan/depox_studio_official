@@ -18,6 +18,10 @@ const services = [
 
 const routes = [
   { path: '/', title: 'DepoX Studio | Branding & Web Design in Kerala', description: 'DepoX Studio is a Kerala-based branding and web design studio creating memorable identities, high-performance websites and digital experiences.', image: '/og.png', type: 'website' },
+  { path: '/about', title: 'About DepoX Studio | Branding & Web Design in Kerala', description: 'Meet DepoX Studio, an independent branding and web design studio in Kerala helping ambitious businesses look credible, communicate clearly and grow online.', image: '/og.png', type: 'website' },
+  { path: '/services', title: 'Branding & Web Design Services in Kerala | DepoX Studio', description: 'Explore branding, web design, web development, ecommerce and social media design services from DepoX Studio in Kerala.', image: '/og.png', type: 'website' },
+  { path: '/work', title: 'Web Design & Branding Case Studies | DepoX Studio', description: 'Explore selected branding, web design and digital product work created by DepoX Studio for businesses in education, real estate and travel.', image: '/og.png', type: 'website' },
+  { path: '/contact', title: 'Contact DepoX Studio | Start a Web Design Project', description: 'Talk to DepoX Studio about branding, web design, web development or ecommerce for your business in Kerala or anywhere in India.', image: '/og.png', type: 'website' },
   ...projects.map((p) => ({ path: `/work/${p.slug}`, title: `${p.title}: ${p.subtitle} | DepoX Studio`, description: p.description, image: p.image, type: 'article', project: p })),
   ...services.map(([slug, name, description]) => ({ path: `/services/${slug}`, title: `${name} Services in Kerala | DepoX Studio`, description, image: '/og.png', type: 'website', service: { slug, name } })),
 ]
@@ -64,6 +68,16 @@ function rootFor(route) {
   }
   return `<div id="root" data-static="true">${nav}<main><header><h1>Building brands that get remembered.</h1><p>${esc(route.description)}</p></header><section><h2>Selected work</h2>${projects.map((project) => `<article><h3><a href="/work/${project.slug}">${esc(project.title)}</a></h3><p>${esc(project.description)}</p></article>`).join('')}</section><section><h2>Branding, web design and creative content.</h2>${services.map(([slug, name, description]) => `<article><h3><a href="/services/${slug}">${esc(name)}</a></h3><p>${esc(description)}</p></article>`).join('')}</section><section><h2>Small team. Full attention.</h2><p>DepoX Studio is an independent creative studio in Kerala, India.</p></section><section id="contact"><h2>Start a project</h2><a href="mailto:clgrizvan@gmail.com">Email DepoX Studio</a></section></main>${footer}</div>`
 }
+
+// Extra SEO landing pages use the same prerender template with route-specific static content.
+const landingMarkup = {
+  '/about': ['Small team. Full attention.', 'What we believe', 'Good design should make a business easier to understand, easier to trust and easier to choose.'],
+  '/services': ['Services built to perform.', 'What we do', services.map(([slug, name, description]) => `<article><h3><a href="/services/${slug}">${esc(name)}</a></h3><p>${esc(description)}</p></article>`).join('')],
+  '/work': ['Work that earns attention.', 'Case studies', projects.map((project) => `<article><h3><a href="/work/${project.slug}">${esc(project.title)}</a></h3><p>${esc(project.description)}</p></article>`).join('')],
+  '/contact': ['Let’s build something useful.', 'Talk to us', '<p><a href="mailto:clgrizvan@gmail.com">clgrizvan@gmail.com</a></p><p><a href="https://wa.me/918593826375">WhatsApp +91 85938 26375</a></p>'],
+}
+const originalRootFor = rootFor
+rootFor = (route) => landingMarkup[route.path] ? `<div id="root" data-static="true"><nav aria-label="Primary"><a href="/">DepoX Studio</a> <a href="/work">Work</a> <a href="/services">Services</a> <a href="/about">About</a> <a href="/contact">Contact</a></nav><main><header><h1>${landingMarkup[route.path][0]}</h1><p>${esc(route.description)}</p></header><section><h2>${landingMarkup[route.path][1]}</h2>${landingMarkup[route.path][2]}</section></main><footer><p>DepoX Studio — branding and web design in Kerala, India.</p></footer></div>` : originalRootFor(route)
 
 const template = await readFile(resolve('dist/index.html'), 'utf8')
 for (const route of routes) {
